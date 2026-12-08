@@ -1,0 +1,1 @@
+{"dependencies":{"dotenv":"^16.4.5","viem":"^2.21.0"},"description":"StockClash keeper: mirrors Base mainnet Chainlink equity prices to PricePoster on Base Sepolia.","name":"stockclash-keeper","private":true,"scripts":{"dry":"node post-prices.mjs --dry-run","run":"node post-prices.mjs"},"type":"module","version":"1.0.0"}

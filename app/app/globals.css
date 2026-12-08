@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #0a0a0f;
+  --color-mat: #15151d;
+  --color-mat2: #1d1d27;
+  --color-line: #2a2a35;
+  --color-chalk: #f2efe6;
+  --color-dim: #9a978c;
+  --color-volt: #d7ff3e;
+  --color-blood: #ff4a2d;
+  --color-baseblue: #2e5cff;
+
+  --font-display: var(--font-anton), "Arial Narrow", sans-serif;
+  --font-sans: var(--font-archivo), system-ui, sans-serif;
+}
+
+html {
+  background: var(--color-canvas);
+}
+
+body {
+  background: var(--color-canvas);
+  color: var(--color-chalk);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: var(--color-volt);
+  color: #0a0a0f;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-volt);
+  outline-offset: 2px;
+}
+
+/* Angled corner for the two sides of a versus split. */
+.clip-slant-l {
+  clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+}
+.clip-slant-r {
+  clip-path: polygon(14px 0, 100% 0, 100% 100%, 0 100%);
+}
+
+/* Ticker tape: stock symbols scrolling across the top of the arena. */
+@keyframes ticker-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.ticker-track {
+  animation: ticker-scroll 36s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track {
+    animation: none;
+  }
+}
+
+/* Vote stamp: a single confirmation moment, nothing else animates. */
+@keyframes stamp-in {
+  0% {
+    transform: scale(1.6) rotate(-8deg);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(0.94) rotate(-2deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(-2deg);
+    opacity: 1;
+  }
+}
+.stamp {
+  animation: stamp-in 0.35s ease-out both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .stamp {
+    animation: none;
+  }
+}
+
+/* Ticket-stub divider: dashed cut line between stub sections. */
+.stub-cut {
+  background-image: linear-gradient(
+    to right,
+    var(--color-line) 55%,
+    transparent 45%
+  );
+  background-size: 12px 2px;
+  background-repeat: repeat-x;
+  height: 2px;
+}

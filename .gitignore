@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+# Build outputs
+.next/
+out/
+cache/
+# Foundry broadcast logs (contain tx data, not needed in repo)
+broadcast/
+deployments/
+# Env / secrets
+.env
+.env.local
+*.key
+# OS
+.DS_Store
