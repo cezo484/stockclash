@@ -1,3 +1,5 @@
+export const dynamic = "force-static";
+
 import { ImageResponse } from "next/og";
 import { createPublicClient, http } from "viem";
 import { baseSepolia } from "viem/chains";
@@ -14,8 +16,10 @@ import type { Abi } from "viem";
  * card when the battle id is missing or contracts are not deployed.
  */
 export async function GET(req: Request) {
-  const { searchParams } = new URL(req.url);
-  const battleId = searchParams.get("battle");
+  const battleId =
+    process.env.STATIC_EXPORT === "1"
+      ? null
+      : new URL(req.url).searchParams.get("battle");
 
   let left = "NVDA";
   let right = "TSLA";

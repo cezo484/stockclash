@@ -14,24 +14,24 @@ export const CHAIN_ID = 84532;
 export const RPC_URL =
   process.env.NEXT_PUBLIC_RPC_URL || "https://sepolia.base.org";
 
-function readAddress(...names: string[]): Address | undefined {
-  for (const n of names) {
-    const v = process.env[n];
+function readAddress(...values: (string | undefined)[]): Address | undefined {
+  for (const v of values) {
     if (v && /^0x[0-9a-fA-F]{40}$/.test(v)) return v as Address;
   }
   return undefined;
 }
 
+// Literal process.env references so Next.js inlines NEXT_PUBLIC_* at build time.
 export const STOCKCLASH_ADDRESS = readAddress(
-  "NEXT_PUBLIC_STOCKCLASH_ADDRESS",
+  process.env.NEXT_PUBLIC_STOCKCLASH_ADDRESS,
 );
 export const CLASHBADGE_ADDRESS = readAddress(
-  "NEXT_PUBLIC_CLASHBADGE_ADDRESS",
+  process.env.NEXT_PUBLIC_CLASHBADGE_ADDRESS,
 );
 export const PRICEPOSTER_ADDRESS = readAddress(
-  "NEXT_PUBLIC_PRICEPOSTER_ADDRESS",
+  process.env.NEXT_PUBLIC_PRICEPOSTER_ADDRESS,
   // Alias: the brief spelled this PRICECOSTER.
-  "NEXT_PUBLIC_PRICECOSTER_ADDRESS",
+  process.env.NEXT_PUBLIC_PRICECOSTER_ADDRESS,
 );
 
 export const DEPLOY_BLOCK = process.env.NEXT_PUBLIC_DEPLOY_BLOCK
