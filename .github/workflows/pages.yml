@@ -1,0 +1,52 @@
+name: Deploy StockClash
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - name: Build static export
+        working-directory: app
+        env:
+          STATIC_EXPORT: "1"
+          NEXT_PUBLIC_BASE_PATH: /stockclash
+          NEXT_PUBLIC_APP_URL: https://cezo484.github.io/stockclash
+          NEXT_PUBLIC_RPC_URL: https://sepolia.base.org
+          NEXT_PUBLIC_STOCKCLASH_ADDRESS: "0x28bf8133Fa6D0255c1BB5d8c3EdBf3E361EBd832"
+          NEXT_PUBLIC_CLASHBADGE_ADDRESS: "0xd0DdCBe527053CB0a71f58B8Cb86E80BF91727aE"
+          NEXT_PUBLIC_PRICEPOSTER_ADDRESS: "0x82f97FB5ceF4c3c6Ead21A47883d03ceA69fFaA3"
+          NEXT_PUBLIC_DEPLOY_BLOCK: "70865979"
+        run: |
+          npm ci
+          npm run build
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: app/out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
